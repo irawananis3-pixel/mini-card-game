@@ -13,7 +13,8 @@ import { sfx, setMuted, isMuted } from './audio.js';
 
 const stage = document.getElementById('stage');
 const params = new URLSearchParams(location.search);
-const seed = seedFromUrl(location.search);
+const urlSeed = seedFromUrl(location.search);
+const seed = urlSeed ?? (Date.now() >>> 0);
 const jsErrors = [];
 window.addEventListener('error', (e) => jsErrors.push(String(e.message || e.type)));
 
@@ -76,7 +77,7 @@ function playHandIndex(index) {
   if (card.type === 'special') {
     const report = playPlayerSpecial(app.campaign, index);
     if (!report) {
-      app.message = 'Not enough lantern oil 🏮 for that special yet.';
+      app.message = 'That special cannot be played now — check your lantern oil 🏮, or it is already active.';
       sfx('hurt');
     } else {
       app.message = report + ' Now play a number card.';
@@ -111,7 +112,8 @@ function chooseReward(index) {
 }
 
 function restartCampaign() {
-  app.campaign = newCampaign(makeRng(seed));
+  // A seeded URL replays the same campaign; normal play reshuffles.
+  app.campaign = newCampaign(makeRng(urlSeed ?? (Date.now() >>> 0)));
   app.paused = false;
   app.help = false;
   beginDuel();

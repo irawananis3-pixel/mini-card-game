@@ -35,10 +35,12 @@ export function makeRng(seed) {
   };
 }
 
+// Explicit ?seed= replays an exact campaign (tests use this); without
+// one, return null so the caller deals a fresh random campaign.
 export function seedFromUrl(search) {
   const params = new URLSearchParams(search || '');
   const raw = params.get('seed');
   const n = raw === null ? NaN : Number(raw);
   if (Number.isFinite(n)) return Math.floor(Math.abs(n)) || 1;
-  return 20261218;
+  return null;
 }

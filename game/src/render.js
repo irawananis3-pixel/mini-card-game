@@ -166,7 +166,7 @@ function duelHtml(app) {
       ${badges(match.pShield, match.pDouble)}
     </div>
     <div class="player-hand">${playerHandHtml(app, match)}</div>
-    <div class="controls-hint">Click a card or press <b>1–7</b> · ←→ + Enter · specials cost 🏮 oil<br><b>?</b> help · <b>P</b> pause · <b>M</b> mute · <b>R</b> restart</div>
+    <div class="controls-hint">Click a card or press <b>1–7</b><br>←→ + Enter · specials 🏮<br><b>?</b> help · <b>P</b> pause · <b>M</b> mute<br><b>R</b> restart campaign</div>
   </div>`;
 }
 
@@ -251,7 +251,7 @@ function overlayHtml(app) {
         <li><b>Each round</b> the rival secretly commits a card and telegraphs its band: <b class="band-low">LOW 3–6</b>, <b class="band-mid">MID 7–10</b> or <b class="band-high">HIGH J–A</b>. One of their cards also lies face-up. The Master sometimes bluffs!</li>
         <li><b>Play one number card.</b> Higher effective value wins the trick; the <b>difference is damage</b> to the loser's health. Ties sting both sides for 1.</li>
         <li><b>Trump suit</b> (shown in the pill) adds <b>+4</b> and rotates every 3 rounds.</li>
-        <li><b>Specials</b> cost lantern oil 🏮 (you gain 1 oil each round): 🛡️ Shield blocks damage, 🔥🔥 Double Flame doubles yours, 👁️ Peek reveals their hand, 🃏 Sleight Swap trades your lowest for their highest, 🍵 Warm Tea heals 5, 🏮 Fresh Oil refills oil and draws.</li>
+        <li><b>Specials</b> cost lantern oil 🏮 (you gain 1 oil each round): 🛡️ Shield blocks damage, 🔥🔥 Double Flame doubles yours, 👁️ Peek reveals their hand, 🔀 Sleight Swap trades your lowest for their highest, 🍵 Warm Tea heals 5, 🏮 Fresh Oil refills oil and draws.</li>
         <li><b>Campaign:</b> beat Bu Sri, Bang Becak, then Master Lentera. Between matches pick 1 of 3 reward cards for your deck.</li>
         <li><b>Keys:</b> 1–7 play a card, ←→ + Enter choose, ? help, P pause, M mute, R restart.</li>
       </ul>

@@ -92,6 +92,18 @@ export function applySpecial(campaign, side, card) {
   const def = SPECIALS[card.kind];
   const energyKey = side === 'p' ? 'pEnergy' : 'oEnergy';
   if (match[energyKey] < def.cost) return null;
+  // Refuse plays that would do nothing, before charging any oil:
+  // a second shield/double, peeking twice, healing at full health,
+  // or a swap with no number card on either side to trade.
+  if (card.kind === 'shield' && (side === 'p' ? match.pShield : match.oShield)) return null;
+  if (card.kind === 'double' && (side === 'p' ? match.pDouble : match.oDouble)) return null;
+  if (card.kind === 'peek' && side === 'p' && match.peeked) return null;
+  if (card.kind === 'heal' && (side === 'p' ? match.pHP >= match.pMax : match.oHP >= match.oMax)) return null;
+  if (card.kind === 'swap') {
+    const myHand = side === 'p' ? match.pHand : match.oHand;
+    const theirHand = side === 'p' ? match.oHand : match.pHand;
+    if (!myHand.some((c) => c.type === 'num') || !theirHand.some((c) => c.type === 'num')) return null;
+  }
   match[energyKey] -= def.cost;
   if (side === 'p') campaign.stats.specialsUsed += 1;
 
@@ -124,7 +136,7 @@ export function applySpecial(campaign, side, card) {
         .sort((a, b) => a.c.value - b.c.value)[0];
       const theirs = theirHand.map((c, i) => ({ c, i })).filter((x) => x.c.type === 'num')
         .sort((a, b) => b.c.value - a.c.value)[0];
-      if (!mine || !theirs) return `${def.icon} Sleight Swap fizzles — nothing to trade.`;
+      if (!mine || !theirs) return `${def.icon} Sleight Swap fizzles — nothing to trade.`; // unreachable: pre-checked above
       myHand[mine.i] = theirs.c;
       theirHand[theirs.i] = mine.c;
       return `${def.icon} Sleight Swap! Your ${cardName(mine.c)} for their ${cardName(theirs.c)}.`;
@@ -203,8 +215,10 @@ export function playPlayerCard(campaign, handIndex) {
     match.oShield = false;
     text = `Dead tie at ${pEff}! Both lanterns sputter — 1 damage each.`;
   }
-  match.pDouble = false;
-  match.oDouble = false;
+  // Double Flame is spent only by the side that WON the trick, as its
+  // card text promises ("next won trick"); losing or tying keeps it lit.
+  if (pEff > oEff) match.pDouble = false;
+  if (oEff > pEff) match.oDouble = false;
   match.pHP -= pDamage;
   match.oHP -= oDamage;
   campaign.stats.damageDealt += oDamage;

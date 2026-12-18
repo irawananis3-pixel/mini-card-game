@@ -24,7 +24,7 @@ export const SPECIALS = {
     color: '#7a5fd0', desc: "Reveal the opponent's whole hand this round.",
   },
   swap: {
-    kind: 'swap', name: 'Sleight Swap', icon: '🃏', cost: 3,
+    kind: 'swap', name: 'Sleight Swap', icon: '🔀', cost: 3,
     color: '#c04a9e', desc: 'Trade your lowest card for their highest card.',
   },
   heal: {
@@ -91,7 +91,7 @@ export const RIVALS = [
   },
   {
     name: 'Bang Becak', title: 'Pedicab Racer', face: '🚲', hp: 24, power: 13,
-    specials: ['double', 'shield', 'surge'], skill: 0.55, bluff: 0.1,
+    specials: ['double', 'shield', 'surge'], skill: 0.55, bluff: 0,
     taunt: '"Fast hands, faster wheels!"',
     moodCalm: '😎', moodHurt: '😤', moodSmug: '🤠',
   },

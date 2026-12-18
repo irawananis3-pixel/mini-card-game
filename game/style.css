@@ -145,9 +145,9 @@ html, body {
 }
 .card.is-trump { border-color: #ffd23c; box-shadow: 0 0 0 3px #ff9d1c, 0 0 26px 6px rgba(255, 190, 40, 0.75), 0 8px 16px rgba(0,0,0,0.45); }
 .trump-badge {
-  position: absolute; top: 17%; right: 5px; z-index: 3;
-  background: #ff9d1c; color: #431f00; font-size: 11px; font-weight: 900;
-  padding: 3px 7px; border-radius: 20px; letter-spacing: 0.5px;
+  position: absolute; top: 3px; right: 4px; z-index: 3;
+  background: #ff9d1c; color: #431f00; font-size: 10px; font-weight: 900;
+  padding: 2px 6px; border-radius: 20px; letter-spacing: 0.5px;
 }
 .card-back {
   background:
@@ -167,14 +167,14 @@ html, body {
   font-size: 15px; color: #fff; font-weight: 900;
 }
 .card-cost span { font-size: 12px; margin-left: 3px; text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
-.special-icon { position: absolute; top: 18%; left: 0; right: 0; text-align: center; font-size: 42px; }
+.special-icon { position: absolute; top: 16%; left: 0; right: 0; text-align: center; font-size: 30px; }
 .special-name {
-  position: absolute; top: 46%; left: 4px; right: 4px; text-align: center;
-  font-size: 16px; font-weight: 900; line-height: 1.08; color: #33240f;
+  position: absolute; top: 38%; left: 4px; right: 4px; text-align: center;
+  font-size: 15px; font-weight: 900; line-height: 1.08; color: #33240f;
 }
 .special-desc {
-  position: absolute; top: 64%; left: 8px; right: 8px; text-align: center;
-  font-size: 11px; line-height: 1.22; color: #5c4a2a; font-weight: 700;
+  position: absolute; top: 61%; left: 7px; right: 7px; text-align: center;
+  font-size: 10px; line-height: 1.15; color: #5c4a2a; font-weight: 700;
 }
 .card-tag {
   position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
@@ -182,7 +182,7 @@ html, body {
   background: var(--accent); padding: 2px 9px; border-radius: 12px;
 }
 
-.player-card { width: 118px; height: 164px; cursor: pointer; transition: transform 0.14s ease; }
+.player-card { width: 108px; height: 150px; cursor: pointer; transition: transform 0.14s ease; }
 .rival-card { width: 94px; height: 130px; }
 .rival-card .card-corner b { font-size: 25px; }
 .rival-card .card-pip { font-size: 52px; }
@@ -194,9 +194,9 @@ html, body {
 .reward-card:hover { transform: translateY(-12px) scale(1.04); }
 .reward-card .card-corner b { font-size: 44px; }
 .reward-card .card-pip { font-size: 96px; }
-.reward-card .special-icon { font-size: 62px; }
-.reward-card .special-name { font-size: 21px; }
-.reward-card .special-desc { font-size: 14px; }
+.reward-card .special-icon { font-size: 54px; }
+.reward-card .special-name { font-size: 21px; top: 46%; }
+.reward-card .special-desc { font-size: 14px; top: 62%; }
 .mini-card { width: 66px; height: 92px; }
 .mini-card .card-corner b { font-size: 19px; }
 .mini-card .card-corner span { font-size: 13px; }
@@ -234,7 +234,7 @@ html, body {
 /* ---------- duel layout ---------------------------------------------- */
 .duel { position: absolute; inset: 0; z-index: 2; }
 .panel {
-  position: absolute; width: 240px; padding: 12px 15px; z-index: 4;
+  position: absolute; width: 228px; padding: 12px 14px; z-index: 4;
   border-radius: 16px; background: rgba(22, 14, 42, 0.88);
   border: 2px solid rgba(217, 168, 78, 0.75);
   box-shadow: 0 10px 24px rgba(0,0,0,0.5);
@@ -249,7 +249,7 @@ html, body {
 .hp-heart { font-size: 19px; }
 .hp-track { flex: 1; height: 19px; border-radius: 11px; background: rgba(0,0,0,0.55); border: 2px solid rgba(255,255,255,0.35); overflow: hidden; }
 .hp-fill { height: 100%; border-radius: 9px; transition: width 0.45s ease; }
-.hp-num { font-size: 26px; font-weight: 900; min-width: 62px; text-align: right; }
+.hp-num { font-size: 24px; font-weight: 900; min-width: 56px; text-align: right; white-space: nowrap; }
 .hp-num small { font-size: 14px; color: #cdbcf5; }
 .hp-label { font-size: 10.5px; letter-spacing: 2px; color: #cdbcf5; font-weight: 900; margin: 2px 0 5px 30px; }
 .oil-row { display: flex; align-items: center; gap: 1px; font-size: 17px; }
@@ -314,7 +314,7 @@ html, body {
   border: 3px solid #ffd97a; box-shadow: 0 8px 20px rgba(0,0,0,0.5);
 }
 .dmg-float {
-  position: absolute; bottom: -24px; right: -30px; z-index: 5;
+  position: absolute; top: -15px; left: -36px; z-index: 5;
   font-size: 30px; font-weight: 900; padding: 3px 12px; border-radius: 22px;
   animation: floatUp 1.3s ease both;
 }
@@ -329,9 +329,17 @@ html, body {
 .deck-pile, .discard-pile {
   position: absolute; z-index: 3; text-align: center;
 }
-.deck-pile span, .discard-pile span {
+.discard-pile span {
   display: block; margin-top: 4px; font-size: 14px; font-weight: 900;
   color: #ffd97a; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+/* Deck count rides on the card back itself, so the two stacked piles
+   never cover each other's numbers or the message bar below. */
+.deck-pile span {
+  position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%);
+  font-size: 14px; font-weight: 900; color: #ffd97a;
+  background: rgba(22, 14, 42, 0.88); border: 1.5px solid rgba(217,168,78,0.8);
+  padding: 1px 9px; border-radius: 12px;
 }
 .rival-deck { top: 292px; left: 330px; }
 .player-deck { top: 396px; left: 330px; }
@@ -349,7 +357,7 @@ html, body {
 
 .player-hand {
   position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
-  display: flex; gap: 9px; z-index: 4;
+  display: flex; gap: 7px; z-index: 4;
 }
 .hand-slot { position: relative; }
 .hand-slot .player-card:hover { transform: translateY(-24px) scale(1.05); }
@@ -364,10 +372,10 @@ html, body {
   display: grid; place-items: center; font-size: 14px; font-weight: 900;
 }
 .controls-hint {
-  position: absolute; bottom: 22px; right: 18px; width: 222px; z-index: 4;
-  font-size: 13px; line-height: 1.55; font-weight: 700; color: #e9dcff;
-  background: rgba(22, 14, 42, 0.78); border-radius: 13px; padding: 11px 14px;
-  border: 2px solid rgba(217,168,78,0.5);
+  position: absolute; bottom: 22px; right: 18px; width: 216px; z-index: 4;
+  font-size: 12.5px; line-height: 1.65; font-weight: 700; color: #e9dcff;
+  background: rgba(22, 14, 42, 0.78); border-radius: 13px; padding: 10px 13px;
+  border: 2px solid rgba(217,168,78,0.5); white-space: nowrap;
 }
 .controls-hint b { color: #ffd97a; }
 
